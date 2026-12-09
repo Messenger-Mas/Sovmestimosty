@@ -6,129 +6,239 @@
 <title>Совместимость пары ❤</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
+  html,body{min-height:100%}
+
+  :root{
+    --pink:#ff4d8d;
+    --pink-soft:#ff8ac2;
+    --purple:#a855f7;
+    --violet:#6366f1;
+    --blue:#38bdf8;
+    --gold:#ffc93c;
+    --gold-soft:#fff0b8;
+    --bg-1:#0a0618;
+    --bg-2:#150a2e;
+    --text:#f4f1ff;
+    --muted:#a9a2c9;
+    --ring-circ:552.92px;
+  }
 
   body{
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:#0b0916;
-    color:#f4f1ff;
-    min-height:100vh;
+    background:
+      radial-gradient(1200px 800px at 50% -10%, #1a0f38 0%, transparent 60%),
+      radial-gradient(1000px 700px at 80% 100%, #1b0d2b 0%, transparent 55%),
+      linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    color:var(--text);
+    min-height:100dvh;
     display:grid;
     place-items:center;
-    padding:28px 16px;
-    overflow-x:hidden;
+    padding:32px 16px;
     position:relative;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
   }
 
-  /* Плавающие градиентные пятна на фоне */
-  body::before{
-    content:'';
+  /* ================= ФОН ================= */
+  .aurora{
     position:fixed;
-    inset:-20%;
-    background:
-      radial-gradient(circle at 25% 25%, rgba(168,85,247,.35), transparent 45%),
-      radial-gradient(circle at 75% 20%, rgba(255,77,141,.28), transparent 45%),
-      radial-gradient(circle at 50% 85%, rgba(99,102,241,.3), transparent 50%);
-    filter:blur(10px);
-    animation:bgFloat 16s ease-in-out infinite alternate;
+    inset:-25%;
     z-index:0;
     pointer-events:none;
+    filter:blur(70px);
+    opacity:.85;
   }
-  @keyframes bgFloat{
-    0%{transform:translate3d(0,0,0) scale(1)}
-    100%{transform:translate3d(0,-3%,0) scale(1.08)}
+  .aurora span{
+    position:absolute;
+    border-radius:50%;
+    mix-blend-mode:screen;
+    will-change:transform;
+  }
+  .aurora span:nth-child(1){
+    width:48vw;height:48vw;left:8%;top:6%;
+    background:radial-gradient(circle,#ff4d8d 0%,transparent 62%);
+    animation:float1 18s ease-in-out infinite alternate;
+  }
+  .aurora span:nth-child(2){
+    width:44vw;height:44vw;right:2%;top:20%;
+    background:radial-gradient(circle,#a855f7 0%,transparent 62%);
+    animation:float2 22s ease-in-out infinite alternate;
+  }
+  .aurora span:nth-child(3){
+    width:52vw;height:52vw;left:20%;bottom:-10%;
+    background:radial-gradient(circle,#6366f1 0%,transparent 62%);
+    animation:float3 20s ease-in-out infinite alternate;
+  }
+  @keyframes float1{to{transform:translate(6vw,-4vh) scale(1.15)}}
+  @keyframes float2{to{transform:translate(-6vw,6vh) scale(1.1)}}
+  @keyframes float3{to{transform:translate(4vw,-6vh) scale(1.18)}}
+
+  /* Звёзды */
+  .stars-layer{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .star{
+    position:absolute;
+    width:2px;height:2px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 0 6px rgba(255,255,255,.9);
+    animation:twinkle ease-in-out infinite alternate;
+    opacity:.5;
+  }
+  @keyframes twinkle{
+    0%{opacity:.15; transform:scale(.6)}
+    100%{opacity:.95; transform:scale(1.3)}
   }
 
-  /* Летящие сердечки на фоне */
+  /* Летящие сердечки */
   .float-heart{
     position:fixed;
     bottom:-40px;
-    z-index:0;
+    z-index:1;
     pointer-events:none;
-    color:rgba(255,120,180,.35);
     user-select:none;
     animation:floatUp linear infinite;
+    will-change:transform,opacity;
   }
   @keyframes floatUp{
     0%{transform:translateY(0) rotate(0deg); opacity:0}
-    10%{opacity:.8}
-    90%{opacity:.6}
-    100%{transform:translateY(-115vh) rotate(25deg); opacity:0}
+    12%{opacity:.75}
+    88%{opacity:.5}
+    100%{transform:translateY(-115vh) rotate(28deg); opacity:0}
   }
 
-  /* ---------- Карточка ---------- */
+  /* ================= КАРТОЧКА ================= */
+  .card-frame{
+    position:relative;
+    z-index:10;
+    width:min(600px, 94vw);
+    padding:2.5px;
+    border-radius:34px;
+    overflow:hidden;
+    isolation:isolate;
+    box-shadow:
+      0 50px 120px -30px rgba(168,85,247,.55),
+      0 20px 60px -20px rgba(255,77,141,.35);
+  }
+  .card-glow{
+    position:absolute;
+    top:50%;left:50%;
+    width:220%;height:220%;
+    transform:translate(-50%,-50%);
+    background:conic-gradient(from 0deg,
+      #ff4d8d, #c855f7, #6366f1, #38bdf8, #a855f7, #ff4d8d);
+    animation:spinBorder 9s linear infinite;
+    z-index:0;
+  }
+  @keyframes spinBorder{
+    to{transform:translate(-50%,-50%) rotate(360deg)}
+  }
+
   .card{
     position:relative;
-    z-index:2;
-    width:min(560px, 92vw);
-    padding:36px 32px 32px;
-    border-radius:28px;
-    background:linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
-    border:1px solid rgba(255,255,255,.12);
-    backdrop-filter:blur(18px);
-    -webkit-backdrop-filter:blur(18px);
-    box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15);
+    z-index:1;
+    border-radius:31.5px;
+    padding:38px 34px 34px;
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(168,85,247,.14), transparent 55%),
+      linear-gradient(160deg, rgba(30,18,58,.94), rgba(16,9,34,.96));
+    backdrop-filter:blur(22px) saturate(140%);
+    -webkit-backdrop-filter:blur(22px) saturate(140%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
   }
 
+  /* Декоративные уголки */
+  .card::before,
+  .card::after{
+    content:'';
+    position:absolute;
+    width:60px;height:60px;
+    border-radius:22px;
+    pointer-events:none;
+    opacity:.5;
+    background:
+      radial-gradient(circle at 0 0, rgba(255,77,141,.35), transparent 70%);
+  }
+  .card::before{top:14px;left:14px}
+  .card::after{bottom:14px;right:14px;transform:rotate(180deg)}
+
+  /* ================= ЗАГОЛОВОК ================= */
   h1{
-    font-size:clamp(24px, 4.5vw, 32px);
+    font-size:clamp(23px, 4.6vw, 31px);
     text-align:center;
     letter-spacing:-.5px;
     line-height:1.15;
-    background:linear-gradient(90deg,#ffd6e8,#c4b5fd,#93c5fd);
+    font-weight:800;
+    background:linear-gradient(95deg,#ffd6e8 0%,#e0c4ff 40%,#b6d4ff 100%);
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
-    margin-bottom:10px;
+    margin-bottom:8px;
+    filter:drop-shadow(0 0 24px rgba(200,85,247,.35));
   }
-
   .subtitle{
     text-align:center;
-    color:#a9a2c9;
-    font-size:14.5px;
+    color:var(--muted);
+    font-size:14px;
     margin-bottom:28px;
     line-height:1.4;
+    letter-spacing:.1px;
   }
 
-  /* ---------- Поля ввода ---------- */
+  /* ================= ПОЛЯ ВВОДА ================= */
   .inputs{
     display:grid;
-    grid-template-columns:1fr auto 1fr;
-    gap:10px;
-    align-items:center;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:12px;
+    align-items:stretch;
   }
-
-  @media (max-width:520px){
-    .inputs{grid-template-columns:1fr;}
-    .heart-divider{display:none}
+  @media (max-width:560px){
+    .inputs{grid-template-columns:1fr; gap:10px;}
+    .heart-divider{justify-self:center; transform:rotate(0); margin:2px 0;}
   }
 
   .field{
     display:flex;
     align-items:center;
-    gap:10px;
-    height:58px;
+    gap:11px;
+    height:60px;
     padding:0 16px;
     border-radius:16px;
-    background:rgba(255,255,255,.055);
-    border:1px solid rgba(255,255,255,.12);
-    transition:border-color .2s, box-shadow .2s, background .2s;
+    background:rgba(255,255,255,.05);
+    border:1.5px solid rgba(255,255,255,.1);
+    transition:border-color .25s, box-shadow .25s, background .25s, transform .2s;
+    min-width:0;
+    position:relative;
+    overflow:hidden;
   }
-  .field .icon{font-size:20px; line-height:1;}
-  .field.male .icon{color:#7cb3ff}
-  .field.female .icon{color:#ff8ac2}
+  .field .icon{
+    font-size:20px;
+    line-height:1;
+    flex:none;
+    transition:transform .3s;
+  }
+  .field.male .icon{color:#8db8ff; text-shadow:0 0 12px rgba(110,168,255,.6)}
+  .field.female .icon{color:#ff9ecb; text-shadow:0 0 12px rgba(255,126,182,.6)}
 
   .field input{
     flex:1;
     min-width:0;
+    width:100%;
     background:transparent;
     border:none;
     outline:none;
     color:#fff;
     font-size:16.5px;
     font-family:inherit;
+    letter-spacing:.2px;
+    text-overflow:ellipsis;
   }
-  .field input::placeholder{color:#8b84a8}
+  .field input::placeholder{color:#7d769b}
   .field input:-webkit-autofill{
     -webkit-box-shadow:0 0 0 1000px #16122a inset;
     -webkit-text-fill-color:#fff;
@@ -137,105 +247,116 @@
 
   .field.male:focus-within{
     border-color:#6ea8ff;
-    box-shadow:0 0 0 4px rgba(110,168,255,.15);
-    background:rgba(110,168,255,.07);
+    background:rgba(110,168,255,.09);
+    box-shadow:0 0 0 4px rgba(110,168,255,.16), 0 8px 26px -8px rgba(110,168,255,.5);
   }
   .field.female:focus-within{
     border-color:#ff7eb6;
-    box-shadow:0 0 0 4px rgba(255,126,182,.15);
-    background:rgba(255,126,182,.07);
+    background:rgba(255,126,182,.09);
+    box-shadow:0 0 0 4px rgba(255,126,182,.16), 0 8px 26px -8px rgba(255,126,182,.5);
   }
+  .field:focus-within .icon{transform:scale(1.18)}
 
   .heart-divider{
-    font-size:18px;
+    font-size:20px;
     color:#ff5f9e;
     animation:heartPulse 1.6s ease-in-out infinite;
-    filter:drop-shadow(0 0 6px rgba(255,95,158,.6));
+    filter:drop-shadow(0 0 8px rgba(255,95,158,.75));
+    align-self:center;
   }
   @keyframes heartPulse{
     0%,100%{transform:scale(1)}
     50%{transform:scale(1.22)}
   }
 
-  /* ---------- Кнопка ---------- */
+  /* ================= КНОПКА ================= */
   .check-btn{
     margin-top:22px;
     width:100%;
-    height:58px;
+    height:60px;
     border:none;
     border-radius:16px;
     font-family:inherit;
     font-size:17px;
     font-weight:700;
-    letter-spacing:.3px;
+    letter-spacing:.4px;
     color:#fff;
     cursor:pointer;
-    background:linear-gradient(100deg, #ff4d8d, #a855f7 55%, #6366f1);
-    background-size:180% 100%;
-    box-shadow:0 10px 30px rgba(168,85,247,.45);
-    transition:transform .15s, box-shadow .2s, background-position .5s;
+    background:linear-gradient(100deg,#ff4d8d 0%,#a855f7 52%,#6366f1 100%);
+    background-size:200% 100%;
+    box-shadow:
+      0 14px 34px -8px rgba(168,85,247,.6),
+      0 0 0 1px rgba(255,255,255,.08) inset;
+    transition:transform .15s, box-shadow .25s, background-position .6s;
     position:relative;
     overflow:hidden;
+    isolation:isolate;
   }
   .check-btn:hover{
     transform:translateY(-2px);
     background-position:100% 0;
-    box-shadow:0 14px 40px rgba(168,85,247,.6);
+    box-shadow:
+      0 20px 44px -10px rgba(168,85,247,.75),
+      0 0 0 1px rgba(255,255,255,.12) inset;
   }
   .check-btn:active{transform:translateY(0) scale(.99)}
   .check-btn::before{
     content:'';
     position:absolute;
-    top:0;
-    left:-80%;
-    width:50%;
-    height:100%;
-    background:linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
-    transform:skewX(-20deg);
-    transition:left .6s ease;
+    inset:0;
+    background:linear-gradient(100deg, transparent 20%, rgba(255,255,255,.45) 50%, transparent 80%);
+    transform:translateX(-120%);
+    transition:transform .8s ease;
+    z-index:-1;
   }
-  .check-btn:hover::before{left:130%}
+  .check-btn:hover::before{transform:translateX(120%)}
 
-  /* ---------- Ошибка ---------- */
+  /* ================= ОШИБКА ================= */
   .error{
     color:#ff8a9b;
     font-size:13.5px;
     text-align:center;
     margin-top:12px;
     min-height:18px;
+    transition:opacity .2s;
   }
-
-  .shake{animation:shake .45s}
+  .shake{animation:shake .5s}
   @keyframes shake{
     0%,100%{transform:translateX(0)}
-    20%{transform:translateX(-8px)}
-    40%{transform:translateX(7px)}
-    60%{transform:translateX(-5px)}
-    80%{transform:translateX(4px)}
+    15%{transform:translateX(-9px)}
+    30%{transform:translateX(8px)}
+    45%{transform:translateX(-6px)}
+    60%{transform:translateX(5px)}
+    75%{transform:translateX(-3px)}
   }
 
-  /* ---------- Результат ---------- */
+  /* ================= РЕЗУЛЬТАТ ================= */
   .result{
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:10px;
+    gap:16px;
     max-height:0;
     opacity:0;
     overflow:hidden;
-    transition:max-height .6s cubic-bezier(.22,1,.36,1), opacity .5s ease, margin-top .4s ease;
+    margin-top:0;
+    transition:
+      max-height .7s cubic-bezier(.22,1,.36,1),
+      opacity .5s ease,
+      margin-top .5s ease;
   }
   .result.show{
-    max-height:540px;
+    max-height:640px;
     opacity:1;
-    margin-top:28px;
+    margin-top:30px;
   }
 
   .ring-wrap{
     position:relative;
-    width:230px;
-    height:230px;
+    width:240px;
+    height:240px;
     flex:none;
+    filter:drop-shadow(0 0 22px rgba(200,85,247,.25));
   }
   .ring-svg{
     width:100%;
@@ -245,34 +366,47 @@
   }
   .ring-track{
     fill:none;
-    stroke:rgba(255,255,255,.08);
-    stroke-width:14;
+    stroke:rgba(255,255,255,.07);
+    stroke-width:13;
   }
   .ring-progress{
     fill:none;
     stroke:url(#gradPink);
-    stroke-width:14;
+    stroke-width:13;
     stroke-linecap:round;
     stroke-dasharray:552.92;
     stroke-dashoffset:552.92;
-    filter:drop-shadow(0 0 8px rgba(255,95,158,.6));
+    filter:drop-shadow(0 0 10px rgba(255,95,158,.7));
+    transition:filter .6s;
   }
 
   .result.type-andrey .ring-progress{
     stroke:url(#gradLow);
-    filter:drop-shadow(0 0 6px rgba(140,150,180,.4));
-  }
-  .result.type-ideal .ring-progress{
-    stroke:url(#gradPink);
-    filter:drop-shadow(0 0 10px rgba(255,95,158,.7));
+    filter:drop-shadow(0 0 6px rgba(140,150,180,.45));
   }
   .result.type-special .ring-progress{
     stroke:url(#gradGold);
-    animation:goldGlow 1.4s ease-in-out infinite;
+    animation:goldGlow 1.5s ease-in-out infinite;
   }
   @keyframes goldGlow{
-    0%,100%{filter:drop-shadow(0 0 10px rgba(255,190,60,.8))}
-    50%{filter:drop-shadow(0 0 24px rgba(255,210,90,1))}
+    0%,100%{filter:drop-shadow(0 0 10px rgba(255,190,60,.75))}
+    50%{filter:drop-shadow(0 0 28px rgba(255,215,90,1))}
+  }
+
+  /* Пульс кольца после приземления */
+  .result.done .ring-wrap{
+    animation:ringBreathe 3s ease-in-out infinite;
+  }
+  @keyframes ringBreathe{
+    0%,100%{filter:drop-shadow(0 0 18px rgba(200,85,247,.3))}
+    50%{filter:drop-shadow(0 0 34px rgba(200,85,247,.6))}
+  }
+  .result.type-special.done .ring-wrap{
+    animation:ringBreatheGold 1.8s ease-in-out infinite;
+  }
+  @keyframes ringBreatheGold{
+    0%,100%{filter:drop-shadow(0 0 22px rgba(255,190,60,.55))}
+    50%{filter:drop-shadow(0 0 48px rgba(255,215,90,1))}
   }
 
   .ring-center{
@@ -289,216 +423,326 @@
     display:flex;
     align-items:baseline;
     justify-content:center;
+    transition:filter .3s, transform .3s;
+    position:relative;
+    z-index:2;
   }
-  .percent.pop{animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
-  @keyframes pop{
+  .percent.counting{
+    filter:blur(.6px);
+    opacity:.92;
+    animation:countShake .09s linear infinite;
+  }
+  @keyframes countShake{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-1.2px)}
+  }
+  .percent.landed{
+    filter:blur(0);
+    opacity:1;
+    animation:none;
+  }
+  .percent.pop{
+    animation:landPop .75s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes landPop{
     0%{transform:scale(1)}
-    40%{transform:scale(1.16)}
+    32%{transform:scale(1.32)}
+    60%{transform:scale(.92)}
+    80%{transform:scale(1.06)}
     100%{transform:scale(1)}
   }
 
   #percentNum{
-    font-size:58px;
+    font-size:62px;
     font-weight:800;
-    letter-spacing:-2px;
+    letter-spacing:-2.5px;
     line-height:1;
     font-variant-numeric:tabular-nums;
-    background:linear-gradient(180deg,#ffffff,#d9c9ff);
+    background:linear-gradient(180deg,#ffffff 0%,#d9c9ff 100%);
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
-    transition:font-size .2s ease;
+    transition:font-size .25s ease, background .3s;
+    display:inline-block;
+    min-width:1ch;
+    text-align:right;
   }
-  #percentNum.long{font-size:44px; letter-spacing:-2.5px}
+  #percentNum.long{font-size:46px; letter-spacing:-2.5px}
+  #percentNum.verylong{font-size:38px; letter-spacing:-2px}
 
   .pct{
-    font-size:26px;
+    font-size:28px;
     font-weight:700;
     color:#cbb8ff;
-    margin-left:2px;
+    margin-left:3px;
+    transition:color .3s, font-size .2s;
+    display:inline-block;
   }
 
   .result.type-andrey #percentNum{
-    background:linear-gradient(180deg,#cfd6e6,#8d97b0);
+    background:linear-gradient(180deg,#e0e6f2 0%,#8d97b0 100%);
     -webkit-background-clip:text;
     background-clip:text;
   }
   .result.type-andrey .pct{color:#9aa3b8}
 
   .result.type-special #percentNum{
-    background:linear-gradient(180deg,#fff7cc,#ffc93c 55%,#ff6a3d);
+    background:linear-gradient(180deg,#fffbd6 0%,#ffc93c 50%,#ff6a3d 100%);
     -webkit-background-clip:text;
     background-clip:text;
-    filter:drop-shadow(0 0 16px rgba(255,190,60,.55));
+    filter:drop-shadow(0 0 22px rgba(255,190,60,.7));
   }
-  .result.type-special .pct{color:#ffd54d}
+  .result.type-special .pct{
+    color:#ffd54d;
+    filter:drop-shadow(0 0 10px rgba(255,190,60,.7));
+  }
 
+  /* Вспышка за числом при приземлении */
+  .number-burst{
+    position:absolute;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    pointer-events:none;
+    background:radial-gradient(circle, rgba(255,95,158,.85) 0%, rgba(200,85,247,.4) 35%, transparent 65%);
+    animation:burstAnim .9s cubic-bezier(.22,1,.36,1) forwards;
+    z-index:1;
+  }
+  .result.type-special .number-burst{
+    background:radial-gradient(circle, rgba(255,210,90,.95) 0%, rgba(255,140,60,.5) 35%, transparent 65%);
+    animation-duration:1.2s;
+  }
+  @keyframes burstAnim{
+    0%{transform:scale(.3); opacity:1}
+    100%{transform:scale(2.4); opacity:0}
+  }
+
+  /* Сообщение — по словам */
   .message{
     font-size:16px;
     text-align:center;
-    line-height:1.45;
-    color:#cfc8ea;
-    max-width:420px;
-    min-height:24px;
-    opacity:0;
-    transform:translateY(8px);
-    transition:opacity .4s ease .1s, transform .4s ease .1s;
+    line-height:1.55;
+    color:#d4cdeb;
+    max-width:440px;
+    min-height:26px;
+    padding:0 6px;
+    font-weight:450;
   }
-  .result.done .message{
-    opacity:1;
-    transform:none;
+  .message span{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(10px);
+    animation:wordIn .5s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  @keyframes wordIn{
+    to{opacity:1; transform:none}
+  }
+  .result.type-special .message{
+    color:#ffe9a8;
+    text-shadow:0 0 18px rgba(255,190,60,.45);
+    font-weight:600;
   }
 
-  /* ---------- Конфетти ---------- */
+  /* ================= ЭФФЕКТЫ ================= */
   #fxLayer{
     position:fixed;
     inset:0;
     pointer-events:none;
-    z-index:50;
+    z-index:90;
     overflow:hidden;
   }
+
   .confetti{
     position:absolute;
-    top:-6vh;
+    top:-8vh;
     will-change:transform,opacity;
     animation:confettiFall linear forwards;
   }
   @keyframes confettiFall{
-    0%{transform:translate3d(0,0,0) rotate(0deg); opacity:1}
-    85%{opacity:1}
-    100%{transform:translate3d(var(--drift,0px), 112vh, 0) rotate(900deg); opacity:0}
+    0%{transform:translate3d(0,0,0) rotate(0deg) scale(1); opacity:1}
+    88%{opacity:1}
+    100%{transform:translate3d(var(--drift,0px), 115vh, 0) rotate(900deg) scale(.85); opacity:0}
   }
 
-  .flash{
+  .flash-gold{
     position:fixed;
     inset:0;
-    background:radial-gradient(circle at center, rgba(255,210,90,.55), transparent 60%);
+    background:radial-gradient(circle at center, rgba(255,215,90,.75) 0%, rgba(255,140,60,.35) 35%, transparent 65%);
     opacity:0;
     pointer-events:none;
-    z-index:40;
-    animation:flashAnim .9s ease-out forwards;
+    z-index:85;
+    animation:flashAnim 1.1s ease-out forwards;
   }
   @keyframes flashAnim{
     0%{opacity:0}
     15%{opacity:1}
     100%{opacity:0}
   }
+
+  /* Тонкая подстройка на мобильных */
+  @media (max-width:420px){
+    .card{padding:30px 20px 26px}
+    h1{font-size:22px}
+    .field{height:56px; padding:0 14px}
+    .field input{font-size:16px}
+    .check-btn{height:56px; font-size:16px}
+    .ring-wrap{width:210px;height:210px}
+    #percentNum{font-size:52px}
+    #percentNum.long{font-size:40px}
+    #percentNum.verylong{font-size:32px}
+    .pct{font-size:24px}
+  }
 </style>
 </head>
 <body>
 
-<main class="card">
-  <h1>💘 Калькулятор совместимости</h1>
-  <p class="subtitle">Введи два имени и узнай, насколько вы совместимы</p>
+<!-- Фон -->
+<div class="aurora">
+  <span></span><span></span><span></span>
+</div>
+<div class="stars-layer" id="starsLayer"></div>
 
-  <form id="form" novalidate>
-    <div class="inputs" id="inputsBox">
-      <label class="field male">
-        <span class="icon">♂</span>
-        <input id="male" type="text" placeholder="Мужское имя" maxlength="40"
-               autocomplete="off" spellcheck="false">
-      </label>
+<!-- Карточка с вращающейся рамкой -->
+<div class="card-frame">
+  <div class="card-glow"></div>
+  <main class="card">
+    <h1>💘 Калькулятор совместимости</h1>
+    <p class="subtitle">Введи два имени — и узнай, насколько вы созданы друг для друга</p>
 
-      <span class="heart-divider">❤</span>
+    <form id="form" novalidate>
+      <div class="inputs" id="inputsBox">
+        <label class="field male">
+          <span class="icon">♂</span>
+          <input id="male" type="text" placeholder="Мужское имя"
+                 maxlength="40" autocomplete="off" spellcheck="false">
+        </label>
 
-      <label class="field female">
-        <span class="icon">♀</span>
-        <input id="female" type="text" placeholder="Женское имя" maxlength="40"
-               autocomplete="off" spellcheck="false">
-      </label>
-    </div>
+        <span class="heart-divider">❤</span>
 
-    <button type="submit" class="check-btn" id="checkBtn">Проверить совместимость</button>
-    <p class="error" id="error"></p>
-  </form>
+        <label class="field female">
+          <span class="icon">♀</span>
+          <input id="female" type="text" placeholder="Женское имя"
+                 maxlength="40" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
 
-  <section class="result" id="result" aria-live="polite">
-    <div class="ring-wrap">
-      <svg class="ring-svg" viewBox="0 0 200 200" aria-hidden="true">
-        <defs>
-          <linearGradient id="gradPink" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ff4d8d"/>
-            <stop offset="55%" stop-color="#c855f7"/>
-            <stop offset="100%" stop-color="#6366f1"/>
-          </linearGradient>
-          <linearGradient id="gradGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffe57a"/>
-            <stop offset="50%" stop-color="#ffb31f"/>
-            <stop offset="100%" stop-color="#ff5f3d"/>
-          </linearGradient>
-          <linearGradient id="gradLow" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#9aa7c7"/>
-            <stop offset="100%" stop-color="#5b6478"/>
-          </linearGradient>
-        </defs>
-        <circle class="ring-track" cx="100" cy="100" r="88"/>
-        <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="88"/>
-      </svg>
+      <button type="submit" class="check-btn" id="checkBtn">Проверить совместимость</button>
+      <p class="error" id="error"></p>
+    </form>
 
-      <div class="ring-center">
-        <div class="percent" id="percentBox">
-          <span id="percentNum">0</span><span class="pct">%</span>
+    <section class="result" id="result" aria-live="polite">
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="gradPink" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff4d8d"/>
+              <stop offset="55%" stop-color="#c855f7"/>
+              <stop offset="100%" stop-color="#6366f1"/>
+            </linearGradient>
+            <linearGradient id="gradGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff6c9"/>
+              <stop offset="45%" stop-color="#ffc93c"/>
+              <stop offset="100%" stop-color="#ff5f3d"/>
+            </linearGradient>
+            <linearGradient id="gradLow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#aab5d0"/>
+              <stop offset="100%" stop-color="#5b6478"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="100" cy="100" r="88"/>
+          <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="88"/>
+        </svg>
+
+        <div class="ring-center">
+          <div class="percent" id="percentBox">
+            <span id="percentNum">0</span><span class="pct">%</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <p class="message" id="message"></p>
-  </section>
-</main>
+      <p class="message" id="message"></p>
+    </section>
+  </main>
+</div>
 
 <div id="fxLayer"></div>
 
 <script>
-/* ================================================================
-   ⚙️  СЕКРЕТНАЯ НАСТРОЙКА
-   ----------------------------------------------------------------
-   Поставь true вместо false — и комбинация «Вера + Гоша»
-   выдаст 1000% с золотой анимацией и салютом!
-   ================================================================ */
-const SPECIAL_1000_MODE = true;
+/* ==================================================================
+   👇👇👇   СЕКРЕТНАЯ НАСТРОЙКА   👇👇👇
+   ------------------------------------------------------------------
+   Поставь  true  вместо  false  —  и  комбинация "Вера + Гоша"
+   выдаст  1000%  с золотой анимацией и праздничным салютом!
+   ================================================================== */
+const SPECIAL_1000_MODE = false;
 
-/* ================================================================
+
+/* ==================================================================
    ЭЛЕМЕНТЫ
-   ================================================================ */
-const form        = document.getElementById('form');
-const maleInput   = document.getElementById('male');
-const femaleInput = document.getElementById('female');
-const inputsBox   = document.getElementById('inputsBox');
-const errorEl     = document.getElementById('error');
-const resultEl    = document.getElementById('result');
-const percentBox  = document.getElementById('percentBox');
-const percentNum  = document.getElementById('percentNum');
-const messageEl   = document.getElementById('message');
+   ================================================================== */
+const form         = document.getElementById('form');
+const maleInput    = document.getElementById('male');
+const femaleInput  = document.getElementById('female');
+const inputsBox    = document.getElementById('inputsBox');
+const errorEl      = document.getElementById('error');
+const resultEl     = document.getElementById('result');
+const percentBox   = document.getElementById('percentBox');
+const percentNum   = document.getElementById('percentNum');
+const messageEl    = document.getElementById('message');
 const ringProgress = document.getElementById('ringProgress');
-const fxLayer     = document.getElementById('fxLayer');
+const fxLayer      = document.getElementById('fxLayer');
+const starsLayer   = document.getElementById('starsLayer');
 
-const CIRC = 2 * Math.PI * 88; // длина окружности кольца
+const CIRC = 2 * Math.PI * 88;
 ringProgress.style.strokeDasharray = CIRC;
 ringProgress.style.strokeDashoffset = CIRC;
 
-let runId = 0;        // защита от наложения анимаций
-let shown = false;    // показывали ли уже блок результата
+let runId = 0;
+let shown = false;
 let confettiTimer = null;
 
-/* ================================================================
+
+/* ==================================================================
+   ФОНОВЫЕ ЗВЁЗДЫ
+   ================================================================== */
+(function makeStars() {
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.top = (Math.random() * 100) + '%';
+    const dur = 2 + Math.random() * 4;
+    s.style.animationDuration = dur + 's';
+    s.style.animationDelay = (-Math.random() * dur) + 's';
+    s.style.width = s.style.height = (Math.random() > 0.7 ? 3 : 2) + 'px';
+    frag.appendChild(s);
+  }
+  starsLayer.appendChild(frag);
+})();
+
+/* ==================================================================
    ФОНОВЫЕ СЕРДЕЧКИ
-   ================================================================ */
-(function createFloatingHearts(){
-  for (let i = 0; i < 16; i++) {
+   ================================================================== */
+(function makeHearts() {
+  const colors = ['rgba(255,120,180,.30)', 'rgba(200,120,255,.28)', 'rgba(120,160,255,.26)'];
+  for (let i = 0; i < 14; i++) {
     const h = document.createElement('span');
     h.className = 'float-heart';
     h.textContent = Math.random() > 0.5 ? '❤' : '♥';
     h.style.left = (Math.random() * 100) + 'vw';
-    h.style.fontSize = (12 + Math.random() * 22) + 'px';
-    h.style.animationDuration = (9 + Math.random() * 12) + 's';
-    h.style.animationDelay = (-Math.random() * 18) + 's';
+    h.style.fontSize = (11 + Math.random() * 20) + 'px';
+    h.style.color = colors[i % colors.length];
+    h.style.animationDuration = (9 + Math.random() * 13) + 's';
+    h.style.animationDelay = (-Math.random() * 20) + 's';
     document.body.appendChild(h);
   }
 })();
 
-/* ================================================================
+
+/* ==================================================================
    ЛОГИКА СОВМЕСТИМОСТИ
-   ================================================================ */
+   ================================================================== */
 const norm = (s) => s.trim().toLowerCase().replace(/ё/g, 'е');
 
 function analyze(maleRaw, femaleRaw) {
@@ -506,33 +750,29 @@ function analyze(maleRaw, femaleRaw) {
   const f = norm(femaleRaw);
 
   const hasAndrey = (s) => s.includes('андрей');
+  const isGosha   = (s) => s.includes('гоша') || s.includes('георгий');
+  const isVera    = (s) => s.includes('вера');
 
-  // 1) Андрей в любом поле — 0–3%
+  // 1) Андрей в любом поле — 0–3 %
   if (hasAndrey(m) || hasAndrey(f)) {
-    return { type: 'andrey', value: Math.floor(Math.random() * 4) }; // 0..3
+    return { type: 'andrey', value: Math.floor(Math.random() * 4) };
   }
 
-  // 2) Вера + Гоша / Георгий — 96–100% (или 1000% в секретном режиме)
-  const isGosha = (s) => s.includes('гоша') || s.includes('георгий');
-  const isVera  = (s) => s.includes('вера');
-
+  // 2) Вера + Гоша / Георгий — 96–100 % (или 1000 % в секретном режиме)
   const veraGosha = (isGosha(m) && isVera(f)) || (isGosha(f) && isVera(m));
-
   if (veraGosha) {
-    if (SPECIAL_1000_MODE) {
-      return { type: 'special', value: 1000 };
-    }
-    return { type: 'ideal', value: 96 + Math.floor(Math.random() * 5) }; // 96..100
+    if (SPECIAL_1000_MODE) return { type: 'special', value: 1000 };
+    return { type: 'ideal', value: 96 + Math.floor(Math.random() * 5) };
   }
 
-  // 3) Все остальные — случайно
-  return { type: 'normal', value: 18 + Math.floor(Math.random() * 68) }; // 18..85
+  // 3) Все остальные
+  return { type: 'normal', value: 18 + Math.floor(Math.random() * 68) };
 }
 
 function getMessage(type, value) {
   if (type === 'andrey') {
     return value <= 1
-      ? 'Ой... Совместимость на грани нуля. Похоже, Андрей — это отдельный жанр 😅'
+      ? 'Ой… Совместимость на грани нуля. Похоже, Андрей — это отдельный жанр 😅'
       : 'Почти ноль. С Андреем в этой паре явно что-то не так 😬';
   }
   if (type === 'special') {
@@ -541,105 +781,146 @@ function getMessage(type, value) {
   if (type === 'ideal') {
     return 'Вера и Гоша — идеальная пара! Такие совпадения случаются раз в жизни 💞';
   }
-  if (value < 40) return 'Хм... искры пока не видно, но всё ещё впереди ✨';
+  if (value < 40) return 'Хм… искры пока не видно, но всё ещё впереди ✨';
   if (value < 70) return 'Неплохо! Есть все шансы на что-то большее 😊';
   return 'Отличная пара! Высокая совместимость — берегите друг друга 💕';
 }
 
-/* ================================================================
-   АНИМАЦИЯ
-   ================================================================ */
-function startAnimation(res) {
-  const id = ++runId;
-  const target = res.value;
 
-  // Сброс прошлого результата
+/* ==================================================================
+   ОСНОВНАЯ АНИМАЦИЯ
+   ================================================================== */
+function runReveal(res) {
+  const myRun = ++runId;
   clearConfetti();
-  resultEl.classList.remove('type-andrey', 'type-ideal', 'type-special', 'done');
+
+  // Сброс
+  resultEl.className = 'result';
   resultEl.classList.add('type-' + res.type);
-  percentBox.classList.remove('pop');
-  messageEl.textContent = '';
+  messageEl.innerHTML = '';
   percentNum.textContent = '0';
-  percentNum.classList.toggle('long', target >= 1000);
+  percentNum.classList.remove('long', 'verylong');
+  if (res.value >= 1000) percentNum.classList.add('verylong');
+  else if (res.value >= 100) percentNum.classList.add('long');
+  percentBox.classList.remove('pop', 'landed');
+  percentBox.classList.add('counting');
   ringProgress.style.strokeDashoffset = CIRC;
 
+  // Показ контейнера
   if (!shown) {
     resultEl.classList.add('show');
     shown = true;
   }
+  void resultEl.offsetWidth; // force reflow
 
-  void resultEl.offsetWidth; // перезапуск transition
+  const isSpecial = res.type === 'special';
+  const duration  = isSpecial ? 3400 : 2400;
+  const ringTarget = Math.min(100, res.value);
+  const start = performance.now();
 
-  const duration = target >= 1000 ? 2900 : 2200;
-  const startTime = performance.now();
-
-  function frame(now) {
-    if (id !== runId) return;
-
-    const t = Math.min(1, (now - startTime) / duration);
+  function tick(now) {
+    if (myRun !== runId) return;
+    const t = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
-    const current = target * eased;
 
-    percentNum.textContent = Math.round(current);
-
-    const p = Math.min(100, current) / 100;
-    ringProgress.style.strokeDashoffset = CIRC * (1 - p);
+    percentNum.textContent = Math.round(res.value * eased);
+    ringProgress.style.strokeDashoffset = CIRC * (1 - (ringTarget * eased) / 100);
 
     if (t < 1) {
-      requestAnimationFrame(frame);
+      requestAnimationFrame(tick);
     } else {
-      percentNum.textContent = target;
-      ringProgress.style.strokeDashoffset = CIRC * (1 - Math.min(1, target / 100));
-      finalize(id, res);
+      percentNum.textContent = res.value;
+      ringProgress.style.strokeDashoffset = CIRC * (1 - ringTarget / 100);
+      land(myRun, res);
     }
   }
-
-  requestAnimationFrame(frame);
+  requestAnimationFrame(tick);
 }
 
-function finalize(id, res) {
-  if (id !== runId) return;
+function land(myRun, res) {
+  if (myRun !== runId) return;
 
+  // «Приземление» числа
+  percentBox.classList.remove('counting');
+  percentBox.classList.add('landed');
+  void percentBox.offsetWidth;
   percentBox.classList.add('pop');
-  messageEl.textContent = getMessage(res.type, res.value);
+
+  // Вспышка за числом
+  const burst = document.createElement('div');
+  burst.className = 'number-burst';
+  document.querySelector('.ring-center').appendChild(burst);
+  setTimeout(() => burst.remove(), isSpecialSafe(res) ? 1300 : 1000);
+
+  // Сообщение по словам
+  const words = getMessage(res.type, res.value).split(' ');
+  messageEl.innerHTML = words
+    .map((w, i) => `<span style="animation-delay:${0.15 + i * 0.055}s">${w}</span>`)
+    .join(' ');
+
   resultEl.classList.add('done');
 
-  if (res.type === 'ideal') {
-    burstConfetti(70, ['#ff4d8d', '#ff8ac2', '#a855f7', '#c4b5fd', '#ffffff']);
-  } else if (res.type === 'special') {
-    flashScreen();
-    burstConfetti(140, ['#ffd54d', '#ffb31f', '#ff8a00', '#fff6c9', '#ff5f3d']);
+  // Праздничные эффекты
+  if (res.type === 'special') {
+    goldFlash();
+    burstConfetti(170, ['#ffd54d', '#ffb31f', '#ff8a00', '#fff6c9', '#ff5f3d'], true);
+    setTimeout(() => burstConfetti(120, ['#ffd54d', '#ffe9a8', '#fff6c9'], true), 550);
+    setTimeout(() => burstConfetti(100, ['#ffb31f', '#ff8a00', '#fff6c9'], true), 1100);
+  } else if (res.type === 'ideal') {
+    burstConfetti(90, ['#ff4d8d', '#ff8ac2', '#a855f7', '#c4b5fd', '#ffffff']);
   }
 }
 
-/* ================================================================
+function isSpecialSafe(res) { return res && res.type === 'special'; }
+
+
+/* ==================================================================
    ЭФФЕКТЫ
-   ================================================================ */
+   ================================================================== */
 function clearConfetti() {
-  if (confettiTimer) {
-    clearTimeout(confettiTimer);
-    confettiTimer = null;
-  }
+  if (confettiTimer) clearTimeout(confettiTimer);
+  confettiTimer = null;
   fxLayer.innerHTML = '';
 }
 
-function burstConfetti(count, colors) {
+function burstConfetti(count, colors, goldHearts = false) {
   const isMobile = window.innerWidth < 600;
-  const n = isMobile ? Math.round(count * 0.6) : count;
+  const n = isMobile ? Math.round(count * 0.55) : count;
+  const shapes = ['●', '◆', '★', '♥', '✦', ''];
 
   for (let i = 0; i < n; i++) {
     const c = document.createElement('div');
     c.className = 'confetti';
 
-    const size = 6 + Math.random() * 8;
+    const useShape = Math.random() > 0.6;
+    const size = 7 + Math.random() * 9;
     c.style.left = (Math.random() * 100) + 'vw';
     c.style.width = size + 'px';
-    c.style.height = (Math.random() > 0.35 ? size : size * 0.45) + 'px';
-    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.height = (Math.random() > 0.4 ? size : size * 0.5) + 'px';
+    c.style.background = colors[(Math.random() * colors.length) | 0];
     c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-    c.style.animationDuration = (2.4 + Math.random() * 2) + 's';
-    c.style.animationDelay = (Math.random() * 0.5) + 's';
-    c.style.setProperty('--drift', (Math.random() * 160 - 80) + 'px');
+    c.style.animationDuration = (2.6 + Math.random() * 2.2) + 's';
+    c.style.animationDelay = (Math.random() * 0.6) + 's';
+    c.style.setProperty('--drift', (Math.random() * 200 - 100) + 'px');
+
+    if (useShape) {
+      c.style.background = 'transparent';
+      c.style.width = 'auto';
+      c.style.height = 'auto';
+      c.style.color = colors[(Math.random() * colors.length) | 0];
+      c.style.fontSize = (12 + Math.random() * 14) + 'px';
+      c.textContent = shapes[(Math.random() * shapes.length) | 0];
+      c.style.animationName = 'confettiFall';
+      c.style.textShadow = '0 0 8px currentColor';
+    } else if (goldHearts && Math.random() > 0.7) {
+      c.style.background = 'transparent';
+      c.style.width = 'auto';
+      c.style.height = 'auto';
+      c.style.color = '#ffd54d';
+      c.style.fontSize = (14 + Math.random() * 12) + 'px';
+      c.textContent = '♥';
+      c.style.textShadow = '0 0 10px currentColor';
+    }
 
     fxLayer.appendChild(c);
   }
@@ -647,23 +928,24 @@ function burstConfetti(count, colors) {
   confettiTimer = setTimeout(() => {
     fxLayer.innerHTML = '';
     confettiTimer = null;
-  }, 5200);
+  }, 5600);
 }
 
-function flashScreen() {
+function goldFlash() {
   const f = document.createElement('div');
-  f.className = 'flash';
+  f.className = 'flash-gold';
   document.body.appendChild(f);
-  setTimeout(() => f.remove(), 1000);
+  setTimeout(() => f.remove(), 1200);
 }
 
-/* ================================================================
+
+/* ==================================================================
    СОБЫТИЯ
-   ================================================================ */
+   ================================================================== */
 form.addEventListener('submit', (e) => {
   e.preventDefault();
 
-  const male = maleInput.value.trim();
+  const male   = maleInput.value.trim();
   const female = femaleInput.value.trim();
 
   if (!male || !female) {
@@ -676,11 +958,9 @@ form.addEventListener('submit', (e) => {
   }
 
   errorEl.textContent = '';
-  const res = analyze(male, female);
-  startAnimation(res);
+  runReveal(analyze(male, female));
 });
 
-// Убираем сообщение об ошибке при вводе
 [maleInput, femaleInput].forEach((inp) => {
   inp.addEventListener('input', () => { errorEl.textContent = ''; });
 });
