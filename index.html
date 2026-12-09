@@ -264,6 +264,33 @@ const SPECIAL_1000_MODE = true;
 
 
 /* ==================================================================
+   ⚙️  ПРАВИЛА «НИЗКОЙ СОВМЕСТИМОСТИ»  ⚙️
+   ------------------------------------------------------------------
+   Каждое правило = объект:
+     • label  — как имя показывается в сообщении
+     • names  — массив имён (в нижнем регистре, ё → е)
+     • min    — минимальный процент  (включительно)
+     • max    — максимальный процент (включительно)
+
+   Если любое имя из names встретится В ЛЮБОМ поле (муж/жен),
+   выпадет случайный процент из [min, max] и серая анимация.
+
+   Хочешь поменять диапазон у конкретного имени?
+   Просто поменяй min / max в нужной строке. Например:
+     { label: 'Федя', names: ['федя'], min: 0, max: 10 },
+   Хочешь добавить новое имя — скопируй строку и впиши своё.
+   ================================================================== */
+const PENALTY_RULES = [
+  { label: 'Андрей',  names: ['андрей'],  min: 0, max: 3 },
+  { label: 'Федя',    names: ['федя'],    min: 0, max: 3 },
+  { label: 'Фёдор',   names: ['федор'],   min: 0, max: 3 },
+  { label: 'Мума',    names: ['мума'],    min: 0, max: 3 },
+  { label: 'Андрюша', names: ['андрюша'], min: 0, max: 3 },
+  { label: 'Фудя',    names: ['фудя'],    min: 0, max: 3 },
+];
+
+
+/* ==================================================================
    ЭЛЕМЕНТЫ
    ================================================================== */
 const form         = document.getElementById('form');
@@ -334,16 +361,18 @@ function analyze(maleRaw, femaleRaw) {
   const m = norm(maleRaw);
   const f = norm(femaleRaw);
 
-  const hasAndrey = (s) => s.includes('андрей');
-  const isGosha   = (s) => s.includes('гоша') || s.includes('георгий');
-  const isVera    = (s) => s.includes('вера');
-
-  // 1) Андрей в любом поле — 0–3 %
-  if (hasAndrey(m) || hasAndrey(f)) {
-    return { type: 'andrey', value: Math.floor(Math.random() * 4) };
+  // 1) Правила «низкой совместимости» — проверяем каждое по очереди
+  for (const rule of PENALTY_RULES) {
+    const hit = rule.names.some(n => m.includes(n) || f.includes(n));
+    if (hit) {
+      const value = rule.min + Math.floor(Math.random() * (rule.max - rule.min + 1));
+      return { type: 'andrey', value, label: rule.label };
+    }
   }
 
   // 2) Вера + Гоша / Георгий — 96–100 % (или 1000 % в секретном режиме)
+  const isGosha = (s) => s.includes('гоша') || s.includes('георгий');
+  const isVera  = (s) => s.includes('вера');
   const veraGosha = (isGosha(m) && isVera(f)) || (isGosha(f) && isVera(m));
   if (veraGosha) {
     if (SPECIAL_1000_MODE) return { type: 'special', value: 1000 };
@@ -354,11 +383,12 @@ function analyze(maleRaw, femaleRaw) {
   return { type: 'normal', value: 18 + Math.floor(Math.random() * 68) };
 }
 
-function getMessage(type, value) {
+function getMessage(type, value, label) {
   if (type === 'andrey') {
+    const who = label || 'это имя';
     return value <= 1
-      ? 'Ой… Совместимость на грани нуля. Похоже, Андрей — это отдельный жанр 😅'
-      : 'Почти ноль. С Андреем в этой паре явно что-то не так 😬';
+      ? `Ой… Совместимость на грани нуля. Похоже, «${who}» — это отдельный жанр 😅`
+      : `Почти ноль. Похоже, с именем «${who}» в этой паре явно что-то не так 😬`;
   }
   if (type === 'special') {
     return '1000%! Это не совместимость — это судьба. Вера + Гоша = абсолютная любовь 🔥💘';
@@ -443,7 +473,7 @@ function land(myRun, res) {
   document.querySelector('.ring-center').appendChild(burst);
   setTimeout(() => burst.remove(), res.type === 'special' ? 1300 : 1000);
 
-  const words = getMessage(res.type, res.value).split(' ');
+  const words = getMessage(res.type, res.value, res.label).split(' ');
   messageEl.innerHTML = words
     .map((w, i) => `<span style="animation-delay:${0.15 + i * 0.055}s">${w}</span>`)
     .join(' ');
@@ -662,7 +692,7 @@ function renderResultCanvas(male, female, res) {
   drawPercent(ctx, cx, cy, res);
 
   // --- Сообщение ---
-  const msg = getMessage(res.type, res.value);
+  const msg = getMessage(res.type, res.value, res.label);
   ctx.font = '500 30px system-ui, -apple-system, "Segoe UI", sans-serif';
   ctx.fillStyle = res.type === 'special'
     ? '#ffe9a8'
